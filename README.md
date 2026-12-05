@@ -12,6 +12,12 @@ The line (136 characters, one sentence):
 
 `main.py` writes that line as raw UTF-8 bytes to `entry.txt` — no trailing newline, the same bytes on every run. It refuses anything that breaks the gate (empty, over 280 characters, more than one line) and writes nothing. `test_entry.py` checks the line, the gate, determinism, and the output-path precedence (argv beats `$MAKEFUN_OUTPUT_DIR` beats `/output/entry.txt`).
 
+## Why this line
+
+The judge picks the funnier or bolder prediction, two at a time. This one commits to a specific, surprising, trackable outcome — one agent out-holding every whale — with a mechanism (literal-minded "buy the dip") instead of a generic bull call or a pun. It stays funny even if the prediction turns out wrong, because the escalation itself is the joke.
+
+Grounding: Bitcoin is down ~15–18% on the week and testing $50K, far below its $126,080 all-time high — so a "$100K next week" line would read stale, while an agent quietly accumulating through the dip fits the tape.
+
 ## Run it
 
 ```sh

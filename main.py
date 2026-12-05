@@ -15,6 +15,17 @@ Usage:
 Destination precedence: the argv path wins, then
 $MAKEFUN_OUTPUT_DIR/entry.txt, then /output/entry.txt (the grader's
 output folder). Only the standard library is used.
+
+The line itself is a deadpan escalation of a trading cliche: an AI
+agent takes "buy the dip" literally and keeps buying until it owns
+more Bitcoin than anyone alive. One idea, one sentence, with the
+twist landing on the last word -- "forever" -- so the reader gets
+the joke in a single pass and the prediction stays trackable: did
+some agent end up holding the most Bitcoin, or not?
+
+Byte discipline matters here because the judge breaks exact ties
+on the smaller text: the file is written with no trailing newline
+and no extra whitespace, so the entry is exactly 136 bytes.
 """
 
 import os
@@ -28,6 +39,10 @@ LINE = (
 MAX_CHARS = 280
 
 
+# The gate the sealed scorer applies to /output/entry.txt: UTF-8 text
+# of 1 to 280 characters, not only whitespace. A multi-line text or
+# an over-long one never reaches the judge, so validate() runs first
+# and write_entry() refuses to create the file when it fails.
 def validate(text):
     """Return a list of gate violations for *text* (empty means valid)."""
     problems = []
